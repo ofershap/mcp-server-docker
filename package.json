@@ -1,7 +1,7 @@
 {
   "name": "mcp-docker-server",
   "version": "1.0.0",
-  "description": "MCP server for Docker — manage containers, images, volumes, and compose services from your IDE",
+  "description": "MCP server for Docker \u2014 manage containers, images, volumes, and compose services from your IDE",
   "type": "module",
   "bin": {
     "mcp-docker-server": "./dist/index.js"
@@ -62,7 +62,12 @@
     "vitest": "^3.2.0"
   },
   "lint-staged": {
-    "*.{ts,tsx,js}": "eslint --fix",
-    "*.{json,md,yml,yaml}": "prettier --write"
+    "*.{ts,tsx,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
   }
 }
