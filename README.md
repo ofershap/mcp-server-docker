@@ -18,6 +18,10 @@ npx mcp-docker-server
 
 <sub>Demo built with <a href="https://github.com/ofershap/remotion-readme-kit">remotion-readme-kit</a></sub>
 
+<a href="https://glama.ai/mcp/servers/ofershap/mcp-server-docker">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/ofershap/mcp-server-docker/badge" alt="mcp-server-docker MCP server" />
+</a>
+
 ## Why
 
 If you work with Docker daily, you know the routine: switch to a terminal, type `docker ps`, scroll through logs, copy container IDs, restart services. It adds up. This MCP server lets your AI assistant handle those tasks for you while you stay focused on code. Ask it to check which containers are running, pull up logs from a failing service, or restart something that got stuck. It talks to Docker's API through the local socket, so there's nothing to configure and no credentials to manage.
