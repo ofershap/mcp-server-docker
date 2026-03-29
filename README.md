@@ -37,6 +37,10 @@ If you work with Docker daily, you know the routine: switch to a terminal, type 
 | `list_images`       | List all Docker images on the host                                  |
 | `remove_image`      | Remove a Docker image                                               |
 
+## Hosted deployment
+
+A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/ofershap-mcp-server-docker).
+
 ## Quick Start
 
 ### Cursor
