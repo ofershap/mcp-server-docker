@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mcp-server-docker",
+  "version": "1.0.1",
+  "description": "MCP server for Docker: manage containers, images, logs, exec, and stats from your AI agent.",
+  "author": {
+    "name": "Ofer Shapira",
+    "url": "https://github.com/ofershap"
+  },
+  "homepage": "https://github.com/ofershap/mcp-server-docker",
+  "repository": "https://github.com/ofershap/mcp-server-docker",
+  "license": "MIT",
+  "keywords": [
+    "agent-plugins",
+    "mcp",
+    "docker",
+    "containers"
+  ]
+}

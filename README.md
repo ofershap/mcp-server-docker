@@ -5,6 +5,7 @@
 [![CI](https://github.com/ofershap/mcp-server-docker/actions/workflows/ci.yml/badge.svg)](https://github.com/ofershap/mcp-server-docker/actions/workflows/ci.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Agent Plugins](https://img.shields.io/badge/Agent_Plugins-1.0.0-0ea5e9.svg)](https://agent-plugins.org)
 
 Control Docker containers, images, and services from your AI coding assistant. List, start, stop, read logs, run commands inside containers, and check resource usage.
 
@@ -13,6 +14,12 @@ npx mcp-docker-server
 ```
 
 > Compatible with Claude Desktop, Cursor, VS Code Copilot, and any MCP-compatible client. No API keys needed. Connects to your local Docker socket automatically.
+
+<p align="center">
+  <a href="https://cursor.com/en/install-mcp?name=docker&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIm1jcC1kb2NrZXItc2VydmVyIl19"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Install in Cursor" height="32" /></a>
+  &nbsp;
+  <a href="vscode:mcp/install?%7B%22name%22%3A%22docker%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22mcp-docker-server%22%5D%7D"><img src="https://img.shields.io/badge/Add_to_VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Add to VS Code" /></a>
+</p>
 
 ![MCP server for Docker containers, logs, and resource monitoring](assets/demo.gif)
 
@@ -101,6 +108,36 @@ Add to user settings or `.vscode/mcp.json`:
 - **Docker** must be running on your machine
 - The server connects to the Docker socket at `/var/run/docker.sock` (Linux/macOS) or the named pipe on Windows
 - No API keys or tokens required
+
+## Agent Plugins
+
+This repo is an [Agent Plugins](https://agent-plugins.org) 1.0.0 package: `plugin.json`, portable `mcp.json`, and `skills/` ship together with the MCP server.
+
+For Cursor, clone the repo and copy or symlink it to `~/.cursor/plugins/local/mcp-server-docker`, then reload the window. Skills and MCP show up under Customize > Plugins.
+
+The Cursor and VS Code install buttons above still work: they add the same `npx -y mcp-docker-server` stdio server as manual JSON.
+
+## FAQ
+
+### What is mcp-docker-server?
+
+The npm package for this MCP server (repo name `mcp-server-docker`). It talks to your local Docker socket to list containers, tail logs, exec commands, and manage images.
+
+### Do I need Docker Desktop running?
+
+Yes. The daemon must be up and the MCP process must reach `docker.sock` (or the Windows named pipe).
+
+### Is this safe for production containers?
+
+Treat stop/remove/restart as destructive. Confirm with the user before changing production workloads.
+
+### Can I install it as an Agent Plugin in Cursor?
+
+Yes. Use `~/.cursor/plugins/local/mcp-server-docker` so the bundled `docker-management` skill loads with the MCP config.
+
+### Do I need API keys?
+
+No. Only local Docker access.
 
 ## Development
 

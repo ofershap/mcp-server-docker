@@ -1,6 +1,6 @@
 ---
 name: docker-management
-description: Manage Docker containers, images, and services via MCP. Use when asked to list, start, stop, or debug containers.
+description: Manage Docker containers and images via MCP. Use when the user asks to docker ps, tail container logs, restart a service, exec into a container, check CPU/memory stats, or clean up images on the local host.
 ---
 
 # Docker Management via MCP
@@ -31,10 +31,17 @@ Use this skill when you need to manage Docker containers, inspect logs, run comm
 
 ## Key Patterns
 
-- `list_containers` shows only running containers by default — pass `all: true` for stopped ones too
-- `container_logs` returns the last N lines — pass `tail` to control how many
-- `exec_command` runs inside a running container — the container must be started first
+- `list_containers` shows only running containers by default; pass `all: true` for stopped ones too
+- `container_logs` returns the last N lines; pass `tail` to control how many
+- `exec_command` runs inside a running container; the container must be started first
 - `remove_container` with `force: true` stops and removes in one step
+
+## Error Scenarios
+
+- Cannot connect to Docker: Docker Desktop/daemon not running or MCP lacks socket permissions
+- Container not found: run `list_containers` with `all: true` for stopped IDs/names
+- `exec_command` fails: container must be running; shell may not exist in minimal images
+- Empty logs: container just started or logging driver differs; increase `tail` or check app stdout
 
 ## Safety
 
