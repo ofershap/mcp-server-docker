@@ -4,10 +4,7 @@
     "docker": {
       "type": "stdio",
       "command": "npx",
-      "args": [
-        "-y",
-        "mcp-docker-server"
-      ]
+      "args": ["-y", "mcp-docker-server"]
     }
   }
 }
